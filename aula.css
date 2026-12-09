@@ -1,0 +1,49 @@
+/* Estilos compartilhados das aulas de Redes com IoT (quiz, impacto, colunas) */
+body { --acento:#0A8A94; --acento2:#C26A00; }
+.bgimg { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+.veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg,rgba(240,240,236,.97) 0%,rgba(240,240,236,.85) 40%,rgba(240,240,236,0) 75%); }
+.capa-olho { left:96px; top:250px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento2); }
+.capa-h1 { left:88px; top:300px; font-size:150px; }
+.capa-h1 span { display:block; }
+.capa-sub { left:96px; top:640px; width:700px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+.capa-term { left:96px; top:790px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+.pergunta { left:96px; top:220px; width:1408px; font:400 130px/1.02 var(--tit); text-transform:uppercase; }
+.pergunta em { font-style:normal; color:var(--acento); }
+.rodape { left:96px; top:720px; width:1300px; font:500 32px/1.4 var(--txt); color:var(--tinta2); }
+.col-txt { left:96px; top:300px; width:720px; }
+.col-txt p { font:500 32px/1.45 var(--txt); margin:0 0 28px; }
+.col-txt b { color:var(--acento); }
+.col-vis { left:880px; top:270px; width:624px; height:540px; }
+.grade3 { left:96px; top:300px; width:1408px; }
+.grade3 .card p, .grade2 .card p { font-size:24px; }
+.btn { display:block; width:100%; margin:0 0 16px; padding:20px 24px; font:700 25px/1 var(--txt); text-align:left; border:2px solid var(--tinta); background:#fff; border-radius:14px; cursor:pointer; transition:transform .2s var(--ease), background .2s; }
+.btn:hover { transform:translateX(6px); }
+.btn.on { background:var(--tinta); color:#fff; }
+.no circle { fill:#fff; stroke:var(--tinta); stroke-width:3; transition:fill .3s, opacity .3s; }
+.no.srv circle { fill:var(--acento2); stroke:var(--acento2); }
+.no.off circle { fill:#fde8e8; stroke:#D7141D; }
+.no.off { opacity:.55; }
+.no text { font:700 18px var(--mono); text-anchor:middle; pointer-events:none; }
+.fio { stroke:var(--cinza); stroke-width:4; transition:stroke .3s, opacity .3s; }
+.fio.morto { stroke:#D7141D; stroke-dasharray:8 10; opacity:.6; }
+.pac { fill:var(--acento); }
+/* quiz */
+.qz-cod { left:96px; top:110px; font:700 22px/1 var(--mono); letter-spacing:.25em; color:var(--acento2); }
+.qz-p { left:96px; top:160px; width:1408px; font:400 76px/1.05 var(--tit); text-transform:uppercase; }
+.qz-ops { left:96px; top:400px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.op { position:relative; padding:30px 34px 30px 100px; min-height:120px; background:#fff; border:3px solid var(--linha); border-radius:18px; font:600 30px/1.3 var(--txt); cursor:pointer; text-align:left; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+.op::before { content:attr(data-l); position:absolute; left:28px; top:50%; transform:translateY(-50%); width:50px; height:50px; border-radius:50%; background:var(--tinta); color:#fff; font:700 26px/50px var(--mono); text-align:center; }
+.op:hover { transform:translateY(-4px); border-color:var(--tinta); }
+.op.certa { background:#e3f6ee; border-color:#14a06a; animation:pulo .5s var(--ease); }
+.op.certa::before { content:"✓"; background:#14a06a; }
+.op.errada { background:#fde8e8; border-color:#D7141D; animation:treme .4s; }
+.op.errada::before { content:"✗"; background:#D7141D; }
+.qz-fb { left:96px; top:800px; width:1408px; font:600 28px/1.3 var(--txt); opacity:0; transition:opacity .4s; }
+.qz-fb.show { opacity:1; }
+@keyframes pulo { 50% { transform:scale(1.04); } }
+@keyframes treme { 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+.confete { position:absolute; width:14px; height:14px; border-radius:3px; pointer-events:none; z-index:50; }
+.cmp { left:96px; top:290px; width:1408px; border-collapse:collapse; font:500 26px/1.3 var(--txt); }
+.cmp th { font:400 36px/1 var(--tit); text-align:left; padding:14px 18px; border-bottom:4px solid var(--tinta); }
+.cmp td { padding:18px; border-bottom:2px solid var(--linha); background:rgba(255,255,255,.6); }
+.cmp td:first-child { font-weight:700; }

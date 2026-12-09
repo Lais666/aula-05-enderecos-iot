@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 05 — IPv4, IPv6 e Portas | Arquitetura de Redes com IoT</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="aula.css">
+<style>
+  #capa .ipbig { left:96px; top:640px; font:700 46px/1 var(--mono); color:var(--acento2); }
+  #capa .predio { left:1060px; top:200px; width:440px; }
+  .andar { display:flex; gap:10px; margin-bottom:10px; }
+  .andar span { flex:1; height:70px; border-radius:10px; background:#fff; border:3px solid var(--tinta); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--mono); }
+  /* construtor de IP */
+  #ipv4 .octs { left:96px; top:300px; width:1408px; display:flex; align-items:center; gap:18px; }
+  .oct { width:300px; text-align:center; }
+  .oct .num { font:400 150px/1 var(--tit); color:var(--tinta); display:block; transition:color .2s; }
+  .oct.ruim .num { color:#D7141D; }
+  .oct button { width:64px; height:56px; font:700 30px/1 var(--txt); border:3px solid var(--tinta); background:#fff; border-radius:12px; cursor:pointer; margin:0 4px; }
+  .oct .bits { display:flex; gap:5px; justify-content:center; margin-top:14px; }
+  .oct .bits i { width:28px; height:28px; border-radius:6px; background:#e4e4de; font:700 15px/28px var(--mono); font-style:normal; color:#999; }
+  .oct .bits i.on { background:var(--acento); color:#fff; }
+  .ponto { font:400 150px/1 var(--tit); color:var(--acento2); margin-top:-110px; }
+  #ipv4 .msg { left:96px; top:700px; width:1408px; font:600 30px/1.35 var(--txt); }
+  /* jogo válido */
+  #valido .ipshow { left:96px; top:310px; width:1408px; text-align:center; font:700 120px/1 var(--mono); }
+  #valido .bts { left:396px; top:500px; width:808px; display:flex; gap:30px; }
+  #valido .bts button { flex:1; padding:30px; font:700 40px/1 var(--txt); border:4px solid var(--tinta); border-radius:20px; background:#fff; cursor:pointer; transition:transform .2s var(--ease); }
+  #valido .bts button:hover { transform:translateY(-4px); }
+  #valido .res { left:96px; top:660px; width:1408px; text-align:center; font:600 32px/1.3 var(--txt); min-height:50px; }
+  #valido .placar { left:1250px; top:220px; width:254px; text-align:right; font:700 24px/1 var(--mono); color:var(--acento); }
+  #valido .prox { left:650px; top:760px; width:300px; padding:16px; font:700 24px/1 var(--txt); background:var(--tinta); color:#fff; border:0; border-radius:12px; cursor:pointer; display:none; }
+  /* privado/publico */
+  #nat .cena { left:96px; top:290px; width:1408px; height:500px; }
+  .casa { position:absolute; left:0; top:0; width:640px; height:480px; border:4px dashed var(--acento); border-radius:24px; }
+  .casa .rot { position:absolute; left:20px; top:-18px; background:var(--papel); padding:0 12px; font:700 22px/36px var(--mono); color:var(--acento); }
+  .disp { position:absolute; width:250px; padding:16px 18px; background:#fff; border:3px solid var(--linha); border-radius:16px; font:700 22px/1.3 var(--mono); }
+  .disp b { display:block; font:600 22px/1.2 var(--txt); margin-bottom:6px; }
+  .porteiro { position:absolute; left:560px; top:170px; width:180px; height:150px; background:var(--tinta); color:#fff; border-radius:20px; text-align:center; font:700 20px/1.2 var(--txt); padding-top:20px; box-sizing:border-box; z-index:2; }
+  .porteiro span { font-size:56px; display:block; }
+  .mundo { position:absolute; left:900px; top:110px; width:508px; height:270px; background:#fff; border:4px solid var(--acento2); border-radius:24px; padding:26px; box-sizing:border-box; }
+  .mundo b { font:400 40px/1 var(--tit); color:var(--acento2); display:block; margin-bottom:10px; }
+  .mundo p { font:500 24px/1.35 var(--txt); margin:0; }
+  /* ipv6 */
+  #ipv6 .v6 { left:96px; top:290px; width:1408px; font:700 54px/1.2 var(--mono); color:var(--acento); word-break:break-all; }
+  #ipv6 .cmp2 { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  #ipv6 .barra { height:46px; border-radius:10px; background:var(--acento2); margin:14px 0 8px; }
+  /* portas */
+  #portas .predio2 { left:96px; top:270px; width:720px; height:560px; background:#fff; border:4px solid var(--tinta); border-radius:20px 20px 6px 6px; padding:76px 26px 26px; box-sizing:border-box; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  #portas .fachada { position:absolute; left:0; right:0; top:14px; text-align:center; font:700 30px/1 var(--mono); color:var(--acento2); }
+  .apto { border:3px solid var(--linha); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; font:700 34px/1 var(--mono); transition:background .3s, border-color .3s, transform .3s var(--ease); }
+  .apto small { font:600 18px/1.2 var(--txt); color:var(--tinta2); margin-top:8px; }
+  .apto.on { background:#e3f6ee; border-color:#14a06a; transform:scale(1.06); }
+  #portas .apps { left:880px; top:270px; width:624px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #portas .apps button { padding:20px; font:700 24px/1.2 var(--txt); background:#fff; border:3px solid var(--tinta); border-radius:14px; cursor:pointer; text-align:left; }
+  #portas .apps button:hover { background:var(--papel2); }
+  #portas .info { left:880px; top:650px; width:624px; font:600 26px/1.35 var(--txt); }
+  .carta { position:absolute; font-size:54px; z-index:5; pointer-events:none; }
+  /* terminal */
+  .term { left:96px; top:290px; width:900px; height:470px; background:#111; color:#d7ffd7; border-radius:16px; padding:26px 30px; box-sizing:border-box; font:500 23px/1.5 var(--mono); white-space:pre-wrap; overflow:hidden; }
+  .term .p { color:#7fd3d8; } .term .h { color:#ffd27a; }
+  #pratica .dica { left:1050px; top:290px; width:454px; }
+</style>
+</head>
+<body data-titulo="Arquitetura de Redes com IoT · Aula 05" data-tema="papel">
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <div class="predio enr" style="--d:300">
+      <div class="andar"><span>:443</span><span>:80</span><span>:22</span></div>
+      <div class="andar"><span>:1883</span><span>:3389</span><span>:21</span></div>
+      <div class="andar"><span style="background:var(--acento2);color:#fff;border-color:var(--acento2)">IP</span><span>:53</span><span>:25</span></div>
+    </div>
+    <div class="capa-olho en" style="--d:100">// AULA 05 · ARQUITETURA DE REDES COM IOT</div>
+    <h1 class="mega capa-h1"><span class="en" style="--d:200" data-scr>O ENDEREÇO</span><span class="en destaque" style="--d:400">DE TUDO</span></h1>
+    <p class="capa-sub en" style="--d:650">IPv4, IPv6 e portas: como cada dado acha o aparelho e o app certo.</p>
+    <div class="ipbig en" style="--d:900;top:760px" data-digita="192.168.0.25:443" data-atraso="1200"></div>
+  </section>
+
+  <section class="slide" id="gancho" data-nome="Pergunta">
+    <div class="pergunta" style="font-size:120px"><span class="en">Você pede uma pizza.</span><br><span class="en" style="--d:200">Como ela chega na sua</span><br><em class="en carimbo" style="--d:500">casa, e não no vizinho?</em></div>
+    <p class="rodape" style="top:740px" data-s="1">Pelo <b>endereço</b>! Na internet também: cada aparelho tem o seu. Ele se chama <b>endereço IP</b>. 🍕📍</p>
+  </section>
+
+  <section class="slide" id="oque" data-nome="O que é IP">
+    <header class="cab"><span class="cod">// 01 · endereço IP</span><h2 class="tit enx">O que é o endereço IP?</h2></header>
+    <div class="col-txt">
+      <p class="en" style="--d:150"><b>IP</b> é o <b>endereço</b> de um aparelho na rede. Como o <b>CEP + número</b> da sua casa.</p>
+      <p data-s="1">Todo pacote (lembra da aula passada?) leva o IP de <b>quem mandou</b> e de <b>quem vai receber</b>.</p>
+      <p data-s="2">Existem duas versões: <b>IPv4</b> (a antiga) e <b>IPv6</b> (a nova).</p>
+    </div>
+    <div class="card canto col-vis zoom" style="--d:300"><div class="icw" data-ic="alvo"></div><h3>Exemplos</h3>
+      <p style="font:700 30px/1.6 var(--mono);color:var(--acento)">192.168.0.25</p><p style="font-size:22px">IPv4 · 4 números</p>
+      <p style="font:700 24px/1.6 var(--mono);color:var(--acento2)">2001:db8::7334</p><p style="font-size:22px">IPv6 · letras e números</p></div>
+  </section>
+
+  <section class="slide" id="ipv4" data-nome="Monte um IPv4">
+    <header class="cab"><span class="cod">// 02 · IPv4 · interativo</span><h2 class="tit enx">Monte um IPv4</h2></header>
+    <div class="octs" id="octs"></div>
+    <p class="msg" id="ipMsg"></p>
+  </section>
+
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 1</div>
+    <h2 class="qz-p en">Qual o MAIOR número que cabe em cada parte do IPv4?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">99</button>
+      <button class="op en" style="--d:200" data-l="B">100</button>
+      <button class="op en" style="--d:300" data-l="C" data-certa>255</button>
+      <button class="op en" style="--d:400" data-l="D">1000</button>
+    </div>
+    <p class="qz-fb" data-ok="Isso! 8 lampadinhas (bits) acesas = 255. 💡" data-no="Quase! Cada parte vai de 0 a 255 (8 bits)."></p>
+  </section>
+
+  <section class="slide" id="valido" data-nome="Válido ou não?">
+    <header class="cab"><span class="cod">// jogo</span><h2 class="tit enx">Esse IP existe? 🔍</h2></header>
+    <div class="placar" id="vPlacar">0 / 6</div>
+    <div class="ipshow" id="vIp"></div>
+    <div class="bts"><button id="vSim">✅ Válido</button><button id="vNao">❌ Inválido</button></div>
+    <p class="res" id="vRes"></p>
+    <button class="prox" id="vProx">Próximo →</button>
+  </section>
+
+  <section class="slide" id="nat" data-nome="Privado x Público">
+    <header class="cab"><span class="cod">// 03 · privado × público</span><h2 class="tit enx">O porteiro da sua casa</h2></header>
+    <div class="cena">
+      <div class="casa"><span class="rot">🏠 SUA CASA · IPs PRIVADOS</span>
+        <div class="disp en" style="left:30px;top:40px;--d:100"><b>📱 Celular</b>192.168.0.10</div>
+        <div class="disp en" style="left:30px;top:180px;--d:200"><b>💻 Notebook</b>192.168.0.11</div>
+        <div class="disp en" style="left:30px;top:320px;--d:300"><b>💡 Lâmpada</b>192.168.0.12</div>
+      </div>
+      <div class="porteiro pop" style="--d:500" data-s="1"><span>💂</span>Roteador<br>(NAT)</div>
+      <div class="mundo" data-s="2"><b>🌍 Internet</b><p>Lá fora, a casa inteira aparece com <b>um só IP público</b>, ex.: <b style="display:inline;font:700 24px var(--mono);color:var(--tinta)">177.45.12.8</b>, dado pelo provedor.</p></div>
+    </div>
+    <p class="rodape" style="top:800px;font-size:26px" data-s="3">Como um <b>condomínio</b>: dentro tem o número do apartamento; para o carteiro, só existe o endereço do prédio. O porteiro distribui. 📦</p>
+  </section>
+
+  <section class="slide quiz" id="quiz2" data-nome="Quiz 2">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 2</div>
+    <h2 class="qz-p en">O IP 192.168.0.15 do seu celular em casa é…</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A" data-certa>Privado (só vale dentro de casa)</button>
+      <button class="op en" style="--d:200" data-l="B">Público (o mundo todo vê)</button>
+      <button class="op en" style="--d:300" data-l="C">IPv6</button>
+      <button class="op en" style="--d:400" data-l="D">Inválido</button>
+    </div>
+    <p class="qz-fb" data-ok="Certo! Começou com 192.168 = rede privada. 🏠" data-no="Ops! 192.168.x.x é uma faixa PRIVADA, usada dentro de casa."></p>
+  </section>
+
+  <section class="slide" id="acabou" data-nome="O IPv4 acabou">
+    <header class="cab"><span class="cod">// 04 · problema</span><h2 class="tit enx">O IPv4 acabou! 😱</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b class="big" style="font:400 100px/1 var(--tit);color:var(--acento);display:block" data-conta="4">0<small>,3 bi</small></b><p>de endereços IPv4 existem, no máximo.</p></div>
+      <div class="card canto pop" style="--d:250"><b style="font:400 100px/1 var(--tit);color:var(--acento2);display:block" data-conta="8">0<small> bi</small></b><p>de pessoas no mundo — e cada uma tem vários aparelhos!</p></div>
+      <div class="card canto pop" style="--d:400"><b style="font:400 100px/1 var(--tit);color:#D7141D;display:block" data-conta="2020">0</b><p>Ano em que acabou o estoque de IPv4 da América Latina (LACNIC).</p></div>
+    </div>
+    <p class="rodape" style="top:760px" data-s="1">A conta não fecha. Por isso criaram o <b>IPv6</b>. 👉</p>
+  </section>
+
+  <section class="slide" id="ipv6" data-nome="IPv6">
+    <header class="cab"><span class="cod">// 05 · IPv6</span><h2 class="tit enx">IPv6: endereço que não acaba</h2></header>
+    <div class="v6 en" style="--d:150" data-scr>2001:0db8:85a3:0000:0000:8a2e:0370:7334</div>
+    <div class="cmp2">
+      <div class="card canto" data-s="1"><h3>IPv4</h3><div class="barra" style="width:4%"></div><p>32 bits · ~4,3 bilhões<br>Como ter só os <b>telefones fixos</b> de uma cidade.</p></div>
+      <div class="card canto" data-s="2"><h3>IPv6</h3><div class="barra" style="width:100%;background:var(--acento)"></div><p>128 bits · <b>340 undecilhões</b> (34 com 37 zeros!)<br>Dá um endereço para <b>cada grão de areia</b> da Terra — e sobra.</p></div>
+    </div>
+    <p class="rodape" style="top:790px;font-size:26px" data-s="3">🇧🇷 Cerca de <b>60%</b> dos usuários de internet no Brasil já usam IPv6 (NIC.br, 2026).</p>
+  </section>
+
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 3</div>
+    <h2 class="qz-p en">Por que o IPv6 foi criado?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">Para deixar a internet mais bonita</button>
+      <button class="op en" style="--d:200" data-l="B" data-certa>Porque os endereços IPv4 acabaram</button>
+      <button class="op en" style="--d:300" data-l="C">Para substituir o Wi-Fi</button>
+      <button class="op en" style="--d:400" data-l="D">Porque o IPv5 era chato</button>
+    </div>
+    <p class="qz-fb" data-ok="Exato! Com a IoT, bilhões de coisas precisam de endereço. 🌐" data-no="Não! O motivo: os 4,3 bilhões de IPv4 acabaram."></p>
+  </section>
+
+  <section class="slide" id="portas" data-nome="Portas">
+    <header class="cab"><span class="cod">// 06 · portas · interativo</span><h2 class="tit enx">IP é o prédio. Porta é o apartamento.</h2></header>
+    <div class="predio2" id="predio">
+      <div class="fachada">🏢 IP 142.250.79.46</div>
+      <div class="apto" data-p="80">80<small>site (HTTP)</small></div>
+      <div class="apto" data-p="443">443<small>site 🔒 (HTTPS)</small></div>
+      <div class="apto" data-p="22">22<small>terminal (SSH)</small></div>
+      <div class="apto" data-p="3389">3389<small>tela remota (RDP)</small></div>
+      <div class="apto" data-p="1883">1883<small>IoT (MQTT)</small></div>
+      <div class="apto" data-p="21">21<small>arquivos (FTP)</small></div>
+    </div>
+    <div class="apps">
+      <button data-p="443">🌐 Abrir um site seguro</button>
+      <button data-p="80">📄 Site antigo sem cadeado</button>
+      <button data-p="1883">🌡️ Sensor manda temperatura</button>
+      <button data-p="3389">🖥️ Controlar o PC de longe</button>
+      <button data-p="21">📁 Mandar arquivos</button>
+      <button data-p="22">⌨️ Comandos no servidor</button>
+    </div>
+    <p class="info" id="pInfo">Clique numa ação e veja em qual “apartamento” a carta entra. 📬</p>
+  </section>
+
+  <section class="slide quiz" id="quiz4" data-nome="Quiz 4">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 4</div>
+    <h2 class="qz-p en">Você entra num site com cadeado 🔒. Qual porta?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">22</button>
+      <button class="op en" style="--d:200" data-l="B">80</button>
+      <button class="op en" style="--d:300" data-l="C" data-certa>443</button>
+      <button class="op en" style="--d:400" data-l="D">1883</button>
+    </div>
+    <p class="qz-fb" data-ok="Boa! HTTPS = porta 443. 🔒" data-no="Hmm… 80 é site SEM cadeado. Com cadeado (HTTPS) é a 443."></p>
+  </section>
+
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// prática</span><h2 class="tit enx">Descubra o seu IP 🕵️</h2></header>
+    <div class="term" id="term"></div>
+    <div class="card canto dica en" style="--d:300"><div class="icw" data-ic="terminal"></div><h3>Missão</h3><p>1. Abra o <b>cmd</b> e digite <b>ipconfig</b>.</p><p>2. Anote seu <b>IPv4</b> e seu <b>IPv6</b>.</p><p>3. Compare com o colega: qual parte é igual? 🤔</p></div>
+  </section>
+
+  <section class="slide quiz" id="quiz5" data-nome="Quiz final">
+    <div class="qz-cod">// DESAFIO FINAL</div>
+    <h2 class="qz-p en">Um sensor IoT manda dados por MQTT. Qual porta ele usa?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A" data-certa>1883</button>
+      <button class="op en" style="--d:200" data-l="B">443</button>
+      <button class="op en" style="--d:300" data-l="C">3389</button>
+      <button class="op en" style="--d:400" data-l="D">21</button>
+    </div>
+    <p class="qz-fb" data-ok="Mandou bem! Guarde esse número: MQTT é tema da aula 6! 📡" data-no="Quase! O MQTT usa a porta 1883 — vamos ver na próxima aula."></p>
+  </section>
+
+  <section class="slide" id="resumo" data-nome="Resumo">
+    <header class="cab"><span class="cod">// resumo</span><h2 class="tit enx">Levando pra casa</h2></header>
+    <ul class="lista" style="left:96px;top:300px;width:1408px">
+      <li data-s="1"><b>IP</b> = endereço do aparelho · <b>porta</b> = qual app dentro dele.</li>
+      <li data-s="2"><b>IPv4</b>: 4 números de 0 a 255 — e acabou.</li>
+      <li data-s="3"><b>Privado</b> (192.168…) em casa · <b>público</b> na internet · NAT é o porteiro.</li>
+      <li data-s="4"><b>IPv6</b>: endereço para tudo, inclusive bilhões de coisas IoT.</li>
+    </ul>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega" style="left:96px;top:250px"><span class="en">Você acertou</span><br><span class="en destaque" style="--d:200" id="pontos">0 de 5</span></h1>
+    <p class="rodape en" style="--d:500;top:640px">Próxima aula: <b>MQTT</b> — o “WhatsApp” das coisas. 👋</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script src="aula.js"></script>
+<script>
+const parar=e=>e.stopPropagation();
+/* ===== Monte um IPv4 ===== */
+(function(){
+  const box=document.getElementById("octs"), vals=[192,168,0,25];
+  vals.forEach((v,i)=>{
+    if(i) { const p=document.createElement("div"); p.className="ponto"; p.textContent="."; box.append(p); }
+    const o=document.createElement("div"); o.className="oct";
+    o.innerHTML=`<span class="num">${v}</span><div><button data-d="-1">−</button><button data-d="1">+</button><button data-d="100" style="width:auto;padding:0 10px;font-size:20px">+100</button></div><div class="bits"></div>`;
+    o.querySelectorAll("button").forEach(b=>{ b.addEventListener("click",e=>{parar(e); vals[i]=Math.max(0,vals[i]+ +b.dataset.d); atualiza();}); });
+    box.append(o);
+  });
+  function atualiza(){
+    const os=box.querySelectorAll(".oct"); let ok=true;
+    os.forEach((o,i)=>{ const v=vals[i]; o.querySelector(".num").textContent=v; const ruim=v>255; o.classList.toggle("ruim",ruim); if(ruim) ok=false;
+      const b=o.querySelector(".bits"); b.innerHTML=""; for(let k=7;k>=0;k--){ const t=document.createElement("i"); const on=!ruim && (v>>k)&1; t.className=on?"on":""; t.textContent=on?1:0; b.append(t);} });
+    document.getElementById("ipMsg").innerHTML = ok
+      ? `✅ <b>${vals.join(".")}</b> é um IP válido! Cada número é feito de <b>8 lampadinhas</b> (bits): 4 × 8 = <b>32 bits</b>.`
+      : `❌ Passou de <b>255</b>! Com 8 lampadinhas acesas o máximo é 128+64+32+16+8+4+2+1 = <b>255</b>.`;
+  }
+  atualiza();
+})();
+/* ===== Jogo: válido? ===== */
+(function(){
+  const ips=[["10.0.0.1",1,"Válido: 4 números, todos entre 0 e 255."],["192.168.1.300",0,"300 passou do limite de 255!"],["8.8.8.8",1,"Válido! É o DNS do Google."],["172.16.5",0,"Só 3 números — faltou um!"],["255.255.255.255",1,"Válido: 255 é o máximo permitido."],["192.168.-1.4",0,"Não existe número negativo no IP."]];
+  let i=0,pts=0,feito=false; const $=id=>document.getElementById(id);
+  function mostra(){ feito=false; $("vIp").textContent=ips[i][0]; $("vIp").style.color=""; $("vRes").textContent=""; $("vProx").style.display="none"; }
+  function resp(v,e){ parar(e); if(feito) return; feito=true; const ok=v===ips[i][1]; if(ok){pts++; const s=$("valido"); Aula.confete(s,800,420);}
+    $("vIp").style.color= ips[i][1] ? "#14a06a" : "#D7141D"; $("vRes").textContent=(ok?"✅ Acertou! ":"❌ Errou! ")+ips[i][2]; $("vPlacar").textContent=pts+" / "+ips.length;
+    $("vProx").textContent = i<ips.length-1 ? "Próximo →" : "Jogar de novo ↺"; $("vProx").style.display="block"; }
+  $("vSim").addEventListener("click",e=>resp(1,e)); $("vNao").addEventListener("click",e=>resp(0,e));
+  $("vProx").addEventListener("click",e=>{ parar(e); if(i<ips.length-1) i++; else {i=0;pts=0;$("vPlacar").textContent="0 / 6";} mostra(); });
+  mostra();
+})();
+/* ===== Portas: carta para o apartamento ===== */
+(function(){
+  const slide=document.getElementById("portas"), info=document.getElementById("pInfo");
+  const txt={443:"🔒 Porta <b>443</b> (HTTPS): sites com cadeado, como o banco e o Instagram.",80:"📄 Porta <b>80</b> (HTTP): site sem criptografia. Cada vez mais raro!",1883:"🌡️ Porta <b>1883</b> (MQTT): o jeito dos sensores IoT conversarem.",3389:"🖥️ Porta <b>3389</b> (RDP): ver e controlar outro computador. Veremos na aula 10!",21:"📁 Porta <b>21</b> (FTP): enviar e baixar arquivos.",22:"⌨️ Porta <b>22</b> (SSH): digitar comandos num servidor distante, com segurança."};
+  const pos=el=>{ const s=slide.getBoundingClientRect(), r=el.getBoundingClientRect(), k=s.width/1600; return {x:(r.left-s.left+r.width/2)/k, y:(r.top-s.top+r.height/2)/k}; };
+  slide.querySelectorAll(".apps button").forEach(b=>b.addEventListener("click",e=>{
+    parar(e); const p=b.dataset.p, alvo=slide.querySelector(`.apto[data-p="${p}"]`);
+    slide.querySelectorAll(".apto").forEach(a=>a.classList.remove("on"));
+    const c=document.createElement("div"); c.className="carta"; c.textContent="✉️"; slide.append(c);
+    const a=pos(b), z=pos(alvo);
+    c.animate([{left:a.x-27+"px",top:a.y-27+"px"},{left:(a.x+z.x)/2-27+"px",top:Math.min(a.y,z.y)-160+"px",offset:.5},{left:z.x-27+"px",top:z.y-27+"px"}],{duration:900,easing:"ease-in-out",fill:"forwards"});
+    setTimeout(()=>{ c.remove(); alvo.classList.add("on"); info.innerHTML=txt[p]; },900);
+  }));
+})();
+/* ===== Terminal ipconfig ===== */
+(function(){
+  const linhas=[["p","C:\\> ipconfig"],["",""],["","Adaptador de Rede sem Fio Wi-Fi:"],["",""],["h","   Endereço IPv6 . . . . : 2804:14d:5c50:8f2a::1a3"],["h","   Endereço IPv4 . . . . : 192.168.0.25"],["","   Máscara de Sub-rede . : 255.255.255.0"],["","   Gateway Padrão. . . . : 192.168.0.1   ← o roteador (porteiro!)"]];
+  let tm=[]; function roda(){ const t=document.getElementById("term"); t.innerHTML=""; tm.forEach(clearTimeout); tm=[]; let d=300;
+    linhas.forEach(([c,x])=>{ tm.push(setTimeout(()=>{const s=document.createElement("div"); if(c)s.className=c; s.textContent=x||" "; t.append(s);},d)); d+=c==="p"?900:300; }); }
+  Deck.on("pratica",{entra:roda, sai(){tm.forEach(clearTimeout);}});
+})();
+</script>
+</body>
+</html>
