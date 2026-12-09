@@ -7,6 +7,7 @@
 <title>Aula 05 — IPv4, IPv6 e Portas | Arquitetura de Redes com IoT</title>
 <link rel="stylesheet" href="deck/deck.css?v=3">
 <link rel="stylesheet" href="aula.css?v=3">
+<link rel="stylesheet" href="motion.css?v=1">
 <style>
   #capa .ipbig { left:96px; top:640px; font:700 46px/1 var(--mono); color:var(--acento2); }
   #capa .predio { left:1060px; top:200px; width:440px; }
@@ -33,7 +34,7 @@
   #valido .prox { left:650px; top:760px; width:300px; padding:16px; font:700 24px/1 var(--txt); background:var(--tinta); color:#fff; border:0; border-radius:12px; cursor:pointer; display:none; }
   /* privado/publico */
   #nat .cena { left:96px; top:290px; width:1408px; height:500px; }
-  .casa { position:absolute; left:0; top:0; width:640px; height:480px; border:4px dashed var(--acento); border-radius:24px; }
+  .casa { position:absolute; left:0; top:0; width:640px; height:410px; border:4px dashed var(--acento); border-radius:24px; }
   .casa .rot { position:absolute; left:20px; top:-18px; background:var(--papel); padding:0 12px; font:700 22px/36px var(--mono); color:var(--acento); }
   .disp { position:absolute; width:250px; padding:16px 18px; background:#fff; border:3px solid var(--linha); border-radius:16px; font:700 22px/1.3 var(--mono); }
   .disp b { display:block; font:600 22px/1.2 var(--txt); margin-bottom:6px; }
@@ -47,7 +48,7 @@
   #ipv6 .cmp2 { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
   #ipv6 .barra { height:46px; border-radius:10px; background:var(--acento2); margin:14px 0 8px; }
   /* portas */
-  #portas .predio2 { left:96px; top:270px; width:720px; height:560px; background:#fff; border:4px solid var(--tinta); border-radius:20px 20px 6px 6px; padding:76px 26px 26px; box-sizing:border-box; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  #portas .predio2 { left:96px; top:270px; width:720px; height:520px; background:#fff; border:4px solid var(--tinta); border-radius:20px 20px 6px 6px; padding:76px 26px 26px; box-sizing:border-box; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   #portas .fachada { position:absolute; left:0; right:0; top:14px; text-align:center; font:700 30px/1 var(--mono); color:var(--acento2); }
   .apto { border:3px solid var(--linha); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; font:700 34px/1 var(--mono); transition:background .3s, border-color .3s, transform .3s var(--ease); }
   .apto small { font:600 18px/1.2 var(--txt); color:var(--tinta2); margin-top:8px; }
@@ -57,6 +58,22 @@
   #portas .apps button:hover { background:var(--papel2); }
   #portas .info { left:880px; top:650px; width:624px; font:600 26px/1.35 var(--txt); }
   .carta { position:absolute; font-size:54px; z-index:5; pointer-events:none; }
+  .dv { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; font:700 20px/1.15 var(--txt); text-align:center; transition:transform .3s var(--ease), background .3s, border-color .3s, box-shadow .3s, opacity .3s, filter .3s; }
+  .dv span { font-size:44px; line-height:1.1; }
+  .dv small { font:600 15px/1.2 var(--mono); color:var(--tinta2); }
+  button.dv { cursor:pointer; color:var(--tinta); }
+  .dv.on { background:var(--acento); border-color:var(--acento); color:#fff; box-shadow:0 0 0 10px rgba(10,138,148,.18); }
+  .dv.on small { color:#e8fbfc; }
+  .dv.ok { background:#e3f6ee; border-color:#14a06a; }
+  .it .dv { position:absolute; }
+  .fio2 { transform-origin:0 50%; }
+  #enArea, #pvArea { left:96px; top:260px; width:1408px; height:420px; }
+  #enMsg, #pvMsg { left:96px; top:700px; width:1408px; font:600 27px/1.35 var(--txt); }
+  #enPac { font-size:22px; }
+  #enPac b { font:700 28px/1.2 var(--mono); color:var(--acento2); }
+  .dv .ip { font:700 22px/1.2 var(--mono); color:var(--acento2); }
+  .dv.on .ip { color:#fff; }
+  .etq { position:absolute; padding:6px 12px; border-radius:8px; background:var(--tinta); color:#fff; font:700 18px/1 var(--mono); white-space:nowrap; z-index:6; pointer-events:none; }
   /* terminal */
   .term { left:96px; top:290px; width:900px; height:470px; background:#111; color:#d7ffd7; border-radius:16px; padding:26px 30px; box-sizing:border-box; font:500 23px/1.5 var(--mono); white-space:pre-wrap; overflow:hidden; }
   .term .p { color:#7fd3d8; } .term .h { color:#ffd27a; }
@@ -81,6 +98,12 @@
   <section class="slide" id="gancho" data-nome="Pergunta">
     <div class="pergunta" style="font-size:120px"><span class="en">Você pede uma pizza.</span><br><span class="en" style="--d:200">Como ela chega na sua</span><br><em class="en carimbo" style="--d:500">casa, e não no vizinho?</em></div>
     <p class="rodape" style="top:740px" data-s="1">Pelo <b>endereço</b>! Na internet também: cada aparelho tem o seu. Ele se chama <b>endereço IP</b>. 🍕📍</p>
+  </section>
+
+  <section class="slide" id="entrega" data-nome="Quem recebe?">
+    <header class="cab"><span class="cod">// jogo · o roteador é o carteiro</span><h2 class="tit enx">Quem recebe o pacote? 📦</h2></header>
+    <div class="it" id="enArea"></div>
+    <p class="msg" id="enMsg">Leia o endereço do pacote e <b>clique no aparelho certo</b>! 👉</p>
   </section>
 
   <section class="slide" id="oque" data-nome="O que é IP">
@@ -133,7 +156,13 @@
       <div class="porteiro pop" style="--d:500" data-s="1"><span>💂</span>Roteador<br>(NAT)</div>
       <div class="mundo" data-s="2"><b>🌍 Internet</b><p>Lá fora, a casa inteira aparece com <b>um só IP público</b>, ex.: <b style="display:inline;font:700 24px var(--mono);color:var(--tinta)">177.45.12.8</b>, dado pelo provedor.</p></div>
     </div>
-    <p class="rodape" style="top:800px;font-size:26px" data-s="3">Como um <b>condomínio</b>: dentro tem o número do apartamento; para o carteiro, só existe o endereço do prédio. O porteiro distribui. 📦</p>
+    <p class="rodape" style="top:712px;font-size:23px" data-s="3">Como um <b>condomínio</b>: dentro tem o número do apartamento; para o carteiro, só existe o endereço do prédio. O porteiro distribui. 📦</p>
+  </section>
+
+  <section class="slide" id="porteiro" data-nome="O porteiro em ação">
+    <header class="cab"><span class="cod">// cena · NAT</span><h2 class="tit enx">O porteiro em ação 💂</h2></header>
+    <div class="it" id="pvArea"></div>
+    <p class="msg" id="pvMsg">Clique num aparelho da casa para ele <b>pedir um vídeo</b> na internet. 👈</p>
   </section>
 
   <section class="slide quiz" id="quiz2" data-nome="Quiz 2">
@@ -304,6 +333,49 @@ const parar=e=>e.stopPropagation();
   let tm=[]; function roda(){ const t=document.getElementById("term"); t.innerHTML=""; tm.forEach(clearTimeout); tm=[]; let d=300;
     linhas.forEach(([c,x])=>{ tm.push(setTimeout(()=>{const s=document.createElement("div"); if(c)s.className=c; s.textContent=x||" "; t.append(s);},d)); d+=c==="p"?900:300; }); }
   Deck.on("pratica",{entra:roda, sai(){tm.forEach(clearTimeout);}});
+})();
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), espera=ms=>new Promise(r=>setTimeout(r,ms));
+document.querySelectorAll('.it').forEach(el=>['click','pointerdown','pointerup'].forEach(t=>el.addEventListener(t,e=>e.stopPropagation())));
+function dv(pai,x,y,w,h,ic,nome,sub,tag){ const d=document.createElement(tag||'div'); d.className='dv'; d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`; d.innerHTML=`<span>${ic}</span>${nome}${sub?`<small class="ip">${sub}</small>`:''}`; pai.appendChild(d); return d; }
+function cx(e){ return [parseFloat(e.style.left)+parseFloat(e.style.width)/2, parseFloat(e.style.top)+parseFloat(e.style.height)/2]; }
+function fio(pai,a,b){ const [x1,y1]=cx(a),[x2,y2]=cx(b); const f=document.createElement('div'); f.className='fio2'; f.style.cssText=`left:${x1}px;top:${y1-3}px;width:${Math.hypot(x2-x1,y2-y1)}px;transform:rotate(${Math.atan2(y2-y1,x2-x1)}rad)`; pai.prepend(f); return f; }
+function voa(pai,a,b,emo,ms,etq){ const [x1,y1]=cx(a),[x2,y2]=cx(b); const v=document.createElement('div'); v.className='voa'; v.innerHTML=emo; pai.appendChild(v);
+ let t=null; if(etq){ t=document.createElement('div'); t.className='etq'; t.textContent=etq; pai.appendChild(t); }
+ const kf=(dx,dy)=>[{left:x1+dx+'px',top:y1+dy+'px',opacity:0},{offset:.1,opacity:1},{left:(x1+x2)/2+dx+'px',top:Math.min(y1,y2)-60+dy+'px',offset:.5},{left:x2+dx+'px',top:y2+dy+'px',opacity:1}];
+ const o={duration:ms,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}; v.animate(kf(-22,-22),o); if(t) t.animate(kf(-60,22),o);
+ return new Promise(r=>setTimeout(()=>{v.remove(); t&&t.remove(); r();},ms)); }
+function pula(el){ el.animate([{transform:'scale(1.15)'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.34,1.56,.64,1)'}); }
+function treme(el){ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(()=>el.classList.remove('no'),600); }
+
+/* QUEM RECEBE? */
+const E=$('enArea'); const pac=dv(E,0,10,320,130,'📦','Pacote para:',''); pac.id='enPac'; const pacIp=document.createElement('b'); pac.appendChild(pacIp);
+const rot=dv(E,40,230,240,150,'📶','Roteador','carteiro');
+const D=[['📱','Celular','192.168.0.10'],['💻','Notebook','192.168.0.11'],['💡','Lâmpada','192.168.0.12'],['📺','TV','192.168.0.13']].map((d,i)=>{ const b=dv(E,540+(i%2)*440,(i>>1)*220,380,180,d[0],d[1],d[2],'button'); b.dataset.ip=d[2]; fio(E,rot,b); return b; });
+let alvo=null, ac=0, tot=0, trava=false; const ORD=[2,0,3,1,2,1,0,3];
+function novo(){ alvo=D[ORD[tot%ORD.length]].dataset.ip; pacIp.textContent=alvo; pula(pac); D.forEach(d=>d.classList.remove('on','ok')); trava=false; }
+D.forEach(b=>b.onclick=async()=>{ if(trava) return; trava=true; tot++; const ok=b.dataset.ip===alvo; const certo=D.find(d=>d.dataset.ip===alvo);
+ rot.classList.add('on'); await voa(E,pac,rot,'📦',600); rot.classList.remove('on');
+ if(ok){ ac++; await voa(E,rot,b,'📦',700,alvo); b.classList.add('ok'); pula(b); $('enMsg').innerHTML=`✅ Isso! O roteador leu <b>${alvo}</b> e entregou no ${b.textContent.trim().split(/\s/)[0]} certo. 🎯 ${ac} de ${tot}`; const [x,y]=cx(b); Aula.confete($('entrega'),96+x,260+y); }
+ else { treme(b); await voa(E,rot,certo,'📦',700,alvo); certo.classList.add('ok'); $('enMsg').innerHTML=`❌ Esse aparelho tem outro IP. O pacote era para <b>${alvo}</b>, como o CEP da pizza! 🎯 ${ac} de ${tot}`; }
+ await espera(2000); novo(); $('enMsg').innerHTML+=' · <b>Novo pacote!</b>'; });
+Deck.on('entrega',{entra(){ ac=0; tot=0; novo(); $('enMsg').innerHTML='Leia o endereço do pacote e <b>clique no aparelho certo</b>! 👉'; }});
+
+/* PORTEIRO EM AÇÃO */
+const P=$('pvArea'); const PD=[['📱','Celular','192.168.0.10'],['💻','Notebook','192.168.0.11'],['💡','Lâmpada','192.168.0.12']].map((d,i)=>{ const b=dv(P,0,i*140,300,120,d[0],d[1],d[2],'button'); b.dataset.ip=d[2]; return b; });
+const por=dv(P,520,130,240,160,'💂','Roteador (NAT)',''); const pub=document.createElement('small'); pub.className='ip'; pub.textContent='IP público: 177.45.12.8'; por.appendChild(pub);
+const net=dv(P,1000,110,400,200,'🌍','Internet','YouTube 📺');
+PD.forEach(d=>fio(P,d,por)); const fN=fio(P,por,net);
+let pvo=false; PD.forEach(b=>b.onclick=async()=>{ if(pvo) return; pvo=true; const M=$('pvMsg'); PD.forEach(x=>x.classList.remove('ok')); b.classList.add('on');
+ M.innerHTML=`1️⃣ O ${b.textContent.trim().split(/\s/)[0]} pede um vídeo, com o remetente <b>${b.dataset.ip}</b> (IP privado).`; await voa(P,b,por,'✉️',900,'de: '+b.dataset.ip); b.classList.remove('on');
+ por.classList.add('on'); pula(por); M.innerHTML='2️⃣ O porteiro <b>troca o remetente</b> pelo IP público da casa e anota quem pediu. ✍️'; await espera(1400); por.classList.remove('on');
+ fN.classList.add('on'); M.innerHTML='3️⃣ Na internet, o pedido aparece como vindo de <b>177.45.12.8</b>. Ninguém lá fora vê os IPs de dentro!'; await voa(P,por,net,'✉️',1000,'de: 177.45.12.8'); net.classList.add('on'); pula(net); await espera(700); net.classList.remove('on');
+ M.innerHTML='4️⃣ O vídeo volta para <b>177.45.12.8</b>…'; await voa(P,net,por,'🎬',1000,'para: 177.45.12.8'); fN.classList.remove('on'); por.classList.add('on'); pula(por);
+ M.innerHTML=`5️⃣ O porteiro consulta a anotação: “isso é do <b>${b.dataset.ip}</b>!” e entrega. ✅`; await espera(900); por.classList.remove('on'); await voa(P,por,b,'🎬',900,'para: '+b.dataset.ip); b.classList.add('ok'); pula(b); pvo=false; });
+Deck.on('porteiro',{entra(){ PD.forEach(x=>x.classList.remove('ok','on')); $('pvMsg').innerHTML='Clique num aparelho da casa para ele <b>pedir um vídeo</b> na internet. 👈'; }});
 })();
 </script>
 </body>

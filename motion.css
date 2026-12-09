@@ -1,0 +1,55 @@
+/* Camada de motion da aula 07: aparelhos "vivos", fios com fluxo, envelopes voando */
+.dv { background:linear-gradient(165deg,#fff 0%,#eef3f2 100%); border:2px solid #1d1d1b; border-radius:22px;
+  box-shadow:0 8px 0 -1px rgba(29,29,27,.12), 0 22px 34px -16px rgba(0,0,0,.35); }
+.dv::after { content:""; position:absolute; top:10px; right:12px; width:10px; height:10px; border-radius:50%;
+  background:#14a06a; box-shadow:0 0 10px #14a06a; animation:led 1.3s steps(2) infinite; }
+.dv:nth-child(3n)::after { animation-delay:.4s; } .dv:nth-child(3n+1)::after { animation-delay:.8s; }
+@keyframes led { 50% { opacity:.2; } }
+.dv span { display:block; filter:drop-shadow(0 5px 6px rgba(0,0,0,.18)); transition:transform .45s cubic-bezier(.34,1.56,.64,1); }
+.dv.on { animation:bate .55s cubic-bezier(.34,1.56,.64,1); }
+.dv.on span { transform:scale(1.22) rotate(-8deg); }
+.dv.on::after { background:#fff; box-shadow:0 0 12px #fff; animation-duration:.25s; }
+.dv.no { animation:treme2 .45s; }
+@keyframes bate { 40% { transform:scale(1.12); } }
+@keyframes treme2 { 20%,60% { transform:translateX(-8px); } 40%,80% { transform:translateX(8px); } }
+button.dv:hover { transform:translateY(-6px) rotate(-1deg); box-shadow:0 14px 0 -1px rgba(29,29,27,.12), 0 30px 40px -16px rgba(0,0,0,.4); }
+
+/* fios com dados correndo */
+.fio2 { height:6px; background:repeating-linear-gradient(90deg,#c9cfcc 0 14px,transparent 14px 24px); animation:corre 1.2s linear infinite; }
+.fio2.on { height:8px; background:repeating-linear-gradient(90deg,var(--acento) 0 14px,transparent 14px 24px); animation-duration:.3s; filter:drop-shadow(0 0 6px rgba(10,138,148,.6)); }
+@keyframes corre { from { background-position:0 0; } to { background-position:24px 0; } }
+
+/* objetos voando, gritos, carimbos */
+.voa { position:absolute; z-index:8; font-size:44px; line-height:1; pointer-events:none; filter:drop-shadow(0 8px 8px rgba(0,0,0,.28)); }
+.grito { position:absolute; z-index:4; border:5px solid var(--acento2); border-radius:50%; pointer-events:none; animation:grito 1s ease-out forwards; }
+@keyframes grito { from { opacity:.9; transform:scale(.2); } to { opacity:0; transform:scale(2.8); } }
+.mola { animation:mola .75s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes mola { from { opacity:0; transform:translateY(50px) scale(.5) rotate(-6deg); } }
+.selo { position:absolute; z-index:9; padding:10px 22px; border:5px solid; border-radius:14px; font:400 44px/1 var(--tit); text-transform:uppercase;
+  background:rgba(255,255,255,.9); pointer-events:none; animation:selo .5s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes selo { from { opacity:0; transform:scale(2.4) rotate(-18deg); } to { transform:scale(1) rotate(-8deg); } }
+
+/* ondas contínuas do access point */
+.pulso { position:absolute; border-radius:50%; border:4px solid var(--acento); pointer-events:none; animation:pulso 2.4s ease-out infinite; }
+@keyframes pulso { from { opacity:.8; transform:scale(.15); } to { opacity:0; transform:scale(1); } }
+
+/* viagem do pacote */
+#viagem .trilho { left:60px; top:300px; width:1480px; height:330px; }
+#viagem .leg { left:96px; top:640px; width:1408px; min-height:120px; font:600 34px/1.35 var(--txt); }
+#viagem .leg b { color:var(--acento); }
+#viagem .est { opacity:.35; transition:opacity .4s; }
+#viagem .est.vista { opacity:1; }
+.chao { position:absolute; left:0; top:250px; width:100%; height:6px; background:repeating-linear-gradient(90deg,#c9cfcc 0 14px,transparent 14px 24px); animation:corre 1.2s linear infinite; }
+
+/* firewall com muralha */
+#fw .muro { position:absolute; left:0; top:0; }
+.fwcard { transition:transform .7s cubic-bezier(.5,0,.3,1), opacity .5s, border-color .3s; }
+.fwcard.passa { transform:translateX(900px) rotate(6deg); opacity:0; }
+.fwcard.volta { animation:volta .8s cubic-bezier(.3,0,.3,1) forwards; }
+@keyframes volta { 30% { transform:translateX(60px); } 55% { transform:translateX(-40px) rotate(-4deg); } 100% { transform:translateX(-900px) rotate(-12deg); opacity:0; } }
+.fwcard.chega { animation:chega .6s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes chega { from { transform:translateX(-500px) rotate(-8deg); opacity:0; } }
+
+/* fundo vivo da capa */
+#capa .rede { left:0; top:0; width:1600px; height:900px; }
+@media (prefers-reduced-motion:reduce) { .fio2, .chao, .pulso, .dv::after { animation:none !important; } }
